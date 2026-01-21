@@ -44,22 +44,40 @@ export default function DashboardLayout({
             isActive={pathname === "/dashboard"}
           />
           <NavItem
+            href="/dashboard/bank-upload"
+            icon="account_balance"
+            label="Bank Feeds"
+            isActive={pathname.startsWith("/dashboard/bank-upload")}
+          />
+          <NavItem
             href="/dashboard/invoices"
-            icon="receipt_long"
+            icon="receipt"
             label="Invoices"
             isActive={pathname.startsWith("/dashboard/invoices")}
           />
           <NavItem
             href="/dashboard/expenses"
-            icon="credit_card"
+            icon="payments"
             label="Expenses"
             isActive={pathname.startsWith("/dashboard/expenses")}
           />
           <NavItem
+            href="/dashboard/payroll"
+            icon="group"
+            label="Payroll"
+            isActive={pathname.startsWith("/dashboard/payroll")}
+          />
+          <NavItem
             href="/dashboard/tax"
-            icon="account_balance"
+            icon="receipt_long"
             label="Tax Filings"
             isActive={pathname.startsWith("/dashboard/tax")}
+          />
+          <NavItem
+            href="/dashboard/ai-assistant"
+            icon="smart_toy"
+            label="Tax AI Assistant"
+            isActive={pathname.startsWith("/dashboard/ai-assistant")}
           />
           <NavItem
             href="/dashboard/reports"
@@ -67,9 +85,21 @@ export default function DashboardLayout({
             label="Reports"
             isActive={pathname.startsWith("/dashboard/reports")}
           />
+          <NavItem
+            href="/dashboard/help"
+            icon="help"
+            label="Help Center"
+            isActive={pathname.startsWith("/dashboard/help")}
+          />
         </div>
         <div className="p-4 border-t border-[#2c333a]">
-          <div className="flex items-center gap-3 px-3 py-2 rounded hover:bg-[#1c2126] cursor-pointer transition-colors">
+          <NavItem
+            href="/dashboard/settings"
+            icon="settings"
+            label="Settings"
+            isActive={pathname.startsWith("/dashboard/settings")}
+          />
+          <div className="flex items-center gap-3 px-3 py-2 mt-2 rounded hover:bg-[#1c2126] cursor-pointer transition-colors">
             <div
               className="w-8 h-8 rounded-full bg-gradient-to-tr from-gray-600 to-gray-400 bg-cover bg-center"
               style={{
