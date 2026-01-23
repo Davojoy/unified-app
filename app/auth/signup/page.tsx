@@ -1,6 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
+  const router = useRouter();
+
+  const handleSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, you would handle the signup logic here (auth, database, etc.)
+    router.push("/onboarding/business");
+  };
+
   return (
     <div className="flex flex-1 flex-col justify-center px-6 py-8 lg:px-24 max-w-2xl mx-auto w-full">
       {/* Heading */}
@@ -13,7 +24,7 @@ export default function SignupPage() {
         </p>
       </div>
       {/* Form */}
-      <form className="flex flex-col gap-5 w-full">
+      <form className="flex flex-col gap-5 w-full" onSubmit={handleSignup}>
         {/* Business Name Field */}
         <div className="flex flex-col gap-2">
           <label
@@ -28,6 +39,7 @@ export default function SignupPage() {
               id="business_name"
               placeholder="e.g. Lagos Ventures Ltd"
               type="text"
+              required
             />
             <div className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none group-focus-within:text-primary transition-colors">
               <span className="material-symbols-outlined">store</span>
@@ -48,6 +60,7 @@ export default function SignupPage() {
               id="email"
               placeholder="name@company.com"
               type="email"
+              required
             />
             <div className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none group-focus-within:text-primary transition-colors">
               <span className="material-symbols-outlined">mail</span>
@@ -68,6 +81,7 @@ export default function SignupPage() {
               id="password"
               placeholder="••••••••"
               type="password"
+              required
             />
             <div className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none group-focus-within:text-primary transition-colors">
               <span className="material-symbols-outlined">lock</span>
@@ -77,7 +91,7 @@ export default function SignupPage() {
         {/* Submit Button */}
         <button
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-4 text-white hover:bg-primary-hover active:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20 group"
-          type="button"
+          type="submit"
         >
           <span className="text-base font-bold tracking-wide">
             Create Account
@@ -116,3 +130,4 @@ export default function SignupPage() {
     </div>
   );
 }
+
