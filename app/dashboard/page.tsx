@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 export default function DashboardPage() {
   return (
     <div className="flex-1 h-full overflow-y-auto overflow-x-hidden">
       <div className="max-w-[1200px] mx-auto p-6 md:p-8 flex flex-col gap-8">
         {/* Header */}
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-1">
             <h2 className="text-slate-900 text-3xl font-extrabold tracking-tight">
               Good Morning, Lagos Ventures
@@ -15,17 +17,35 @@ export default function DashboardPage() {
               Tuesday, 24 October 2023
             </p>
           </div>
-          <div className="flex gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-slate-700 text-sm font-bold shadow-sm hover:bg-slate-50 transition-all">
-              <span className="material-symbols-outlined text-lg">
-                download
-              </span>
-              Export Report
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-[#13656c] hover:bg-[#0f5056] text-white rounded-lg text-sm font-bold shadow-lg shadow-[#13656c]/20 transition-all">
-              <span className="material-symbols-outlined text-lg">add</span>
-              New Entry
-            </button>
+          <div className="flex items-center gap-6">
+            <div className="flex gap-3">
+              <button className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-slate-700 text-sm font-bold shadow-sm hover:bg-slate-50 transition-all">
+                <span className="material-symbols-outlined text-lg">
+                  download
+                </span>
+                Export Report
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 bg-[#13656c] hover:bg-[#0f5056] text-white rounded-lg text-sm font-bold shadow-lg shadow-[#13656c]/20 transition-all">
+                <span className="material-symbols-outlined text-lg">add</span>
+                New Entry
+              </button>
+            </div>
+            <div className="h-8 w-px bg-gray-200 hidden md:block"></div>
+            <div className="flex items-center gap-2">
+              <Link href="/dashboard/notifications" className="relative p-2 text-slate-400 hover:text-[#13656c] transition-colors rounded-full hover:bg-slate-100">
+                <span className="material-symbols-outlined">notifications</span>
+                <span className="absolute top-2.5 right-2.5 size-2 bg-rose-500 rounded-full border-2 border-white"></span>
+              </Link>
+              <Link href="/dashboard/settings" className="p-2 text-slate-400 hover:text-[#13656c] transition-colors rounded-full hover:bg-slate-100">
+                <span className="material-symbols-outlined">settings</span>
+              </Link>
+              <div className="ml-2 size-10 rounded-full bg-slate-200 border-2 border-white shadow-sm overflow-hidden bg-cover bg-center cursor-pointer hover:border-[#13656c] transition-all"
+                style={{
+                  backgroundImage:
+                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4TLBWSsWjwemGlYsjsMjnU6N2eX5rM0wI8V4JpF4NvxQwOae9pOiSuwLnTjHnGoKzzTGKo3nCOtcKCZoqUbode9Y583wIrGHTFTJKO7hJPLDjrWTi6k8VbvtgjNtSDBm1FaUBfmYq2nlgKikFvHB5egCe0wEDewnhD6X2jeZgIHYy-t_LnYEomNeLGJVu7JoLOCJXi-XkQU8tbjOZdGk2CECbMQ_cf1i0zW2em8urpLEWyiLBRC9RCMb9sRlOxU31FL-AJW_Kmjzb")',
+                }}
+              ></div>
+            </div>
           </div>
         </header>
 
@@ -314,10 +334,11 @@ export default function DashboardPage() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-500 font-medium">
+                  <thead className="bg-slate-50 text-slate-500 font-medium text-xs uppercase tracking-wider">
                     <tr>
                       <th className="px-6 py-4 rounded-tl-lg">Date</th>
                       <th className="px-6 py-4">Description</th>
+                      <th className="px-6 py-4">Category</th>
                       <th className="px-6 py-4">Status</th>
                       <th className="px-6 py-4 text-right rounded-tr-lg">
                         Amount
@@ -326,74 +347,89 @@ export default function DashboardPage() {
                   </thead>
                   <tbody className="divide-y divide-gray-200">
                     <tr className="group hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 text-slate-500 whitespace-nowrap">
+                      <td className="px-6 py-4 text-slate-500 whitespace-nowrap text-xs font-semibold">
                         24 Oct, 2023
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold">
+                          <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold shrink-0">
                             GT
                           </div>
-                          <span className="text-slate-900 font-medium">
+                          <span className="text-slate-900 font-bold text-sm">
                             Transfer from GTBank
                           </span>
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
+                        <span className="px-2 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest">
+                          Income
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-green-50 text-green-700">
                           <span className="size-1.5 rounded-full bg-green-500"></span>
                           Completed
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right font-bold text-green-600">
+                      <td className="px-6 py-4 text-right font-black text-green-600 text-sm">
                         + ₦ 450,000
                       </td>
                     </tr>
                     <tr className="group hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 text-slate-500 whitespace-nowrap">
+                      <td className="px-6 py-4 text-slate-500 whitespace-nowrap text-xs font-semibold">
                         23 Oct, 2023
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold">
+                          <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold shrink-0">
                             AWS
                           </div>
-                          <span className="text-slate-900 font-medium">
+                          <span className="text-slate-900 font-bold text-sm">
                             AWS Web Services
                           </span>
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                        <span className="px-2 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest">
+                          Software
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-slate-100 text-slate-600">
                           <span className="size-1.5 rounded-full bg-slate-400"></span>
                           Pending
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right font-bold text-slate-900">
+                      <td className="px-6 py-4 text-right font-black text-slate-900 text-sm">
                         - ₦ 15,200
                       </td>
                     </tr>
                     <tr className="group hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 text-slate-500 whitespace-nowrap">
+                      <td className="px-6 py-4 text-slate-500 whitespace-nowrap text-xs font-semibold">
                         21 Oct, 2023
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold">
+                          <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold shrink-0">
                             J
                           </div>
-                          <span className="text-slate-900 font-medium">
+                          <span className="text-slate-900 font-bold text-sm">
                             Jumia Office Supplies
                           </span>
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
+                        <span className="px-2 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest">
+                          Equipment
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-green-50 text-green-700">
                           <span className="size-1.5 rounded-full bg-green-500"></span>
                           Completed
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right font-bold text-slate-900">
+                      <td className="px-6 py-4 text-right font-black text-slate-900 text-sm">
                         - ₦ 45,000
                       </td>
                     </tr>
