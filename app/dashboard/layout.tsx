@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useRef, useEffect } from "react";
 
 export default function DashboardLayout({
   children,
@@ -11,6 +11,24 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setIsProfileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleLogout = () => {
+    // Implement actual logout logic here
+    router.push("/auth/login");
+  };
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-background-main text-text-main font-display">
@@ -160,23 +178,62 @@ export default function DashboardLayout({
             label="Settings"
             isActive={pathname.startsWith("/dashboard/settings")}
           />
-          <div className="flex items-center gap-3 px-3 py-2 mt-2 rounded hover:bg-slate-50 cursor-pointer transition-colors group">
-            <div
-              className="w-8 h-8 rounded-full bg-slate-200 border border-white shadow-sm bg-cover bg-center group-hover:border-primary/50 transition-all"
-              style={{
-                backgroundImage:
-                  'url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4TLBWSsWjwemGlYsjsMjnU6N2eX5rM0wI8V4JpF4NvxQwOae9pOiSuwLnTjHnGoKzzTGKo3nCOtcKCZoqUbode9Y583wIrGHTFTJKO7hJPLDjrWTi6k8VbvtgjNtSDBm1FaUBfmYq2nlgKikFvHB5egCe0wEDewnhD6X2jeZgIHYy-t_LnYEomNeLGJVu7JoLOCJXi-XkQU8tbjOZdGk2CECbMQ_cf1i0zW2em8urpLEWyiLBRC9RCMb9sRlOxU31FL-AJW_Kmjzb")',
-              }}
-            ></div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-slate-900 truncate">
-                Lagos Ventures
-              </p>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest truncate">Pro Plan</p>
+          
+          <div className="relative mt-2" ref={profileRef}>
+            {/* Profile Dropdown Menu */}
+            {isProfileOpen && (
+              <div className="absolute bottom-full left-0 right-0 mb-2 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 animate-in fade-in slide-in-from-bottom-2 duration-200 z-50">
+                <div className="px-4 py-3 border-b border-gray-50">
+                  <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Signed in as</p>
+                  <p className="text-sm font-bold text-slate-900">john@lagosventures.com</p>
+                </div>
+                <div className="py-1">
+                  <button className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span className="material-symbols-outlined text-lg">sync_alt</span>
+                    Switch Business
+                  </button>
+                  <button className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span className="material-symbols-outlined text-lg">security</span>
+                    Security Settings
+                  </button>
+                  <button className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span className="material-symbols-outlined text-lg">help_center</span>
+                    Support Docs
+                  </button>
+                </div>
+                <div className="border-t border-gray-50 mt-1 pt-1">
+                  <button 
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-rose-500 hover:bg-rose-50 transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-lg">logout</span>
+                    Log Out
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div 
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+              className={`flex items-center gap-3 px-3 py-2 rounded cursor-pointer transition-all group ${isProfileOpen ? 'bg-slate-50 ring-1 ring-primary/10' : 'hover:bg-slate-50'}`}
+            >
+              <div
+                className={`w-8 h-8 rounded-full bg-slate-200 border-2 shadow-sm bg-cover bg-center transition-all ${isProfileOpen ? 'border-primary' : 'border-white group-hover:border-primary/50'}`}
+                style={{
+                  backgroundImage:
+                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4TLBWSsWjwemGlYsjsMjnU6N2eX5rM0wI8V4JpF4NvxQwOae9pOiSuwLnTjHnGoKzzTGKo3nCOtcKCZoqUbode9Y583wIrGHTFTJKO7hJPLDjrWTi6k8VbvtgjNtSDBm1FaUBfmYq2nlgKikFvHB5egCe0wEDewnhD6X2jeZgIHYy-t_LnYEomNeLGJVu7JoLOCJXi-XkQU8tbjOZdGk2CECbMQ_cf1i0zW2em8urpLEWyiLBRC9RCMb9sRlOxU31FL-AJW_Kmjzb")',
+                }}
+              ></div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-bold text-slate-900 truncate">
+                  Lagos Ventures
+                </p>
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest truncate">Pro Plan</p>
+              </div>
+              <span className={`material-symbols-outlined text-slate-400 text-[20px] transition-all ${isProfileOpen ? 'rotate-180 text-primary' : 'group-hover:text-primary'}`}>
+                expand_more
+              </span>
             </div>
-            <span className="material-symbols-outlined text-slate-400 text-[20px] group-hover:text-primary transition-colors">
-              expand_more
-            </span>
           </div>
         </div>
       </aside>
@@ -204,6 +261,7 @@ export default function DashboardLayout({
     </div>
   );
 }
+
 
 function NavItem({
   href,
