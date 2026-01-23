@@ -13,27 +13,28 @@ export default function DashboardLayout({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#f6f8f8] text-slate-900 font-display">
+    <div className="flex h-screen w-full overflow-hidden bg-background-main text-text-main font-display">
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-72 flex-col justify-between bg-white border-r border-gray-200 h-full p-6 z-20">
-        <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-3 px-2">
-            <div className="flex items-center justify-center size-10 rounded-xl bg-[#13656c] text-white shadow-lg shadow-[#13656c]/30">
-              <span className="material-symbols-outlined">
+      <aside className="hidden md:flex w-64 flex-shrink-0 border-r border-[#2c333a] bg-background-main flex-col">
+        <div className="p-6">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center w-8 h-8 rounded bg-primary shadow-neon text-white">
+              <span className="material-symbols-outlined text-[20px]">
                 account_balance_wallet
               </span>
             </div>
-            <div className="flex flex-col">
-              <h1 className="text-slate-900 text-lg font-bold leading-tight tracking-tight">
-                SimpliTax
+            <div>
+              <h1 className="text-white text-lg font-bold leading-none tracking-tight">
+                Bookkeep NG
               </h1>
-              <p className="text-slate-500 text-xs font-medium">
-                Small Business Suite
+              <p className="text-text-muted text-xs mt-0.5">
+                Premium Accounting
               </p>
             </div>
           </div>
-          <nav className="flex flex-col gap-1">
-          <p className="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-2">
+        </div>
+        <div className="flex-1 overflow-y-auto px-4 py-2 flex flex-col gap-1">
+          <p className="px-3 text-xs font-semibold text-text-muted/50 uppercase tracking-wider mb-2 mt-2">
             Main Menu
           </p>
           <NavItem
@@ -73,6 +74,25 @@ export default function DashboardLayout({
             isActive={pathname.startsWith("/dashboard/vault")}
           />
           <NavItem
+            href="/dashboard/audit"
+            icon="verified_user"
+            label="Audit & Compliance"
+            isActive={pathname.startsWith("/dashboard/audit")}
+          />
+           <NavItem
+            href="/dashboard/news"
+            icon="newspaper"
+            label="News & Updates"
+            isActive={pathname.startsWith("/dashboard/news")}
+          />
+          <NavItem
+            href="/dashboard/notifications"
+            icon="notifications"
+            label="Notifications"
+            isActive={pathname.startsWith("/dashboard/notifications")}
+            badge="3"
+          />
+          <NavItem
             href="/dashboard/invoices"
             icon="receipt"
             label="Invoices"
@@ -97,6 +117,18 @@ export default function DashboardLayout({
             isActive={pathname.startsWith("/dashboard/tax")}
           />
           <NavItem
+            href="/dashboard/team"
+            icon="group"
+            label="Team Management"
+            isActive={pathname.startsWith("/dashboard/team")}
+          />
+          <NavItem
+            href="/dashboard/referrals"
+            icon="redeem"
+            label="Referrals"
+            isActive={pathname.startsWith("/dashboard/referrals")}
+          />
+          <NavItem
             href="/dashboard/ai-assistant"
             icon="smart_toy"
             label="Tax AI Assistant"
@@ -114,25 +146,60 @@ export default function DashboardLayout({
             label="Help Center"
             isActive={pathname.startsWith("/dashboard/help")}
           />
-          </nav>
         </div>
-        <div className="flex items-center gap-3 px-3 py-3 border-t border-gray-200 pt-6">
-          <div className="size-10 rounded-full bg-slate-200 bg-cover bg-center" style={{
-            backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZYhRxTgQkWo83rCqJI1exaHTrSwzCUM4g8DuH_KapVghxShht9V2ZcShfolTfQj7qjgSnLmOdTix2DDi2c4c5GvijkF15EQEy1kdT3CuqqTc5M2dPmjAV9V3gX5PpnGQnNKmr9baRMjh5BAq7RvFrtqCcykRg3JK_Ua8UE-ENuSU85aYyfU6eTv5mKZhDuTSBRGSQvAfWwjU2NvOs2YGD05RP-z2kFZ_MbuEYdkQn2hOE0e7D9B58HF41VaEZvV9pCJVV2ocjCc5g")'
-          }}></div>
-          <div className="flex flex-col flex-1 overflow-hidden">
-            <p className="text-slate-900 text-sm font-bold truncate">Lagos Ventures</p>
-            <p className="text-slate-500 text-xs truncate">lagos@simplitax.ng</p>
+        <div className="p-4 border-t border-[#2c333a]">
+           <NavItem
+            href="/dashboard/billing"
+            icon="credit_card"
+            label="Subscription"
+            isActive={pathname.startsWith("/dashboard/billing")}
+          />
+          <NavItem
+            href="/dashboard/settings"
+            icon="settings"
+            label="Settings"
+            isActive={pathname.startsWith("/dashboard/settings")}
+          />
+          <div className="flex items-center gap-3 px-3 py-2 mt-2 rounded hover:bg-[#1c2126] cursor-pointer transition-colors">
+            <div
+              className="w-8 h-8 rounded-full bg-gradient-to-tr from-gray-600 to-gray-400 bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  'url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4TLBWSsWjwemGlYsjsMjnU6N2eX5rM0wI8V4JpF4NvxQwOae9pOiSuwLnTjHnGoKzzTGKo3nCOtcKCZoqUbode9Y583wIrGHTFTJKO7hJPLDjrWTi6k8VbvtgjNtSDBm1FaUBfmYq2nlgKikFvHB5egCe0wEDewnhD6X2jeZgIHYy-t_LnYEomNeLGJVu7JoLOCJXi-XkQU8tbjOZdGk2CECbMQ_cf1i0zW2em8urpLEWyiLBRC9RCMb9sRlOxU31FL-AJW_Kmjzb")',
+              }}
+            ></div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-white truncate">
+                Lagos Ventures
+              </p>
+              <p className="text-xs text-text-muted truncate">Pro Plan</p>
+            </div>
+            <span className="material-symbols-outlined text-text-muted text-[20px]">
+              expand_more
+            </span>
           </div>
-          <button className="text-slate-400 hover:text-[#13656c] transition-colors">
-            <span className="material-symbols-outlined">logout</span>
-          </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 h-full overflow-y-auto overflow-x-hidden">
-        {children}
+      <main className="flex-1 flex flex-col h-full overflow-hidden relative">
+        {/* Mobile Header */}
+        <div className="md:hidden flex items-center justify-between p-4 border-b border-[#2c333a] bg-background-main">
+          <div className="flex items-center gap-2">
+            <button onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+                 <span className="material-symbols-outlined text-white">menu</span>
+            </button>
+            <span className="text-white font-bold">Bookkeep NG</span>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gray-600"></div>
+        </div>
+        
+        {/* Content Area */}
+        <div className="flex-1 overflow-y-auto p-4 md:p-8 lg:px-12 scroll-smooth">
+             <div className="max-w-[1200px] mx-auto flex flex-col gap-8">
+                {children}
+             </div>
+        </div>
       </main>
     </div>
   );
@@ -143,25 +210,36 @@ function NavItem({
   icon,
   label,
   isActive,
+  badge,
 }: {
   href: string;
   icon: string;
   label: string;
   isActive: boolean;
+  badge?: string;
 }) {
   return (
     <Link
       href={href}
-      className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-colors ${
+      className={`flex items-center gap-3 px-3 py-2.5 rounded transition-all group ${
         isActive
-          ? "bg-[#13656c]/10 text-[#13656c] font-bold"
-          : "text-slate-600 hover:bg-slate-50"
+          ? "bg-primary/10 border-l-2 border-primary text-primary"
+          : "hover:bg-[#1c2126] text-text-muted hover:text-white"
       }`}
     >
-      <span className={`material-symbols-outlined ${isActive ? 'filled' : ''}`}>
+      <span
+        className={`material-symbols-outlined ${
+          isActive ? "filled-icon" : "group-hover:text-white transition-colors"
+        }`}
+      >
         {icon}
       </span>
-      <span className={`text-sm ${isActive ? 'font-bold' : 'font-medium'}`}>{label}</span>
+      <span className="text-sm font-medium flex-1">{label}</span>
+      {badge && (
+        <span className="size-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
+            {badge}
+        </span>
+      )}
     </Link>
   );
 }
